@@ -21,15 +21,16 @@
 <p class="meta">Effective date: December 3, 2026 · Operator: Beijing Xianyandu Technology Co., Ltd. (北京仙缘渡科技有限公司) · Contact: xianyuandu@magicdo.top</p>
 
 <h2>Summary</h2>
-<p>xxGC is an offline-first app: a collection of self-developed games that run entirely on your own device. <strong>All of your content stays on your own device.</strong> We do not collect, transmit, or share any of your personal data.</p>
+<p>xxGC is an offline-first app: a collection of self-developed games that run entirely on your own device. <strong>All of your content stays on your own device.</strong> We do not collect, transmit, or share any of your personal data. Payment for the optional membership is handled by the platform store, and the app itself collects no payment information.</p>
 
 <h2>Data we do NOT collect</h2>
 <ul>
-  <li>No account or registration — nothing to sign up for.</li>
+  <li>No account or registration inside the app — nothing to sign up for. If you buy the membership, it is attached to the store account you already use, and that link is handled by the store.</li>
   <li>No analytics, statistics, or tracking SDKs.</li>
   <li>No advertising SDKs.</li>
   <li>No access to your contacts, location, camera, microphone, or device identifiers.</li>
   <li>No crash-reporting or behaviour-analytics service.</li>
+  <li>No payment details — no card number, billing address or transaction amount ever reaches the app.</li>
 </ul>
 
 <h2>Where your data lives</h2>
@@ -37,10 +38,13 @@
 <p>If you choose a photo as your player avatar, the app reads that one image through the system photo picker (on your initiative only), keeps a resized copy inside its own storage area, and never uploads it. Without a custom photo, the app draws a built-in avatar and no photo access happens at all.</p>
 
 <h2>Permissions</h2>
-<p><strong>The app requests no system permissions.</strong> It has no internet access, so it cannot send anything anywhere. The only system interaction is the photo picker described above, which happens only when you pick an avatar yourself.</p>
+<p><strong>On Android the app declares three permissions: <code>INTERNET</code> (network access), <code>ACCESS_NETWORK_STATE</code> (reading whether the device is online) and <code>com.android.vending.BILLING</code> (the Play billing permission the billing library contributes).</strong> They exist for one purpose: talking to the Google Play billing service so a purchase can be completed and the state of your subscription can be read. There is no other network activity, and the app contacts no third-party server.</p>
+<p>On iOS the app requests no system permissions at all. It still talks to the App Store, for the same two purposes: completing a purchase and checking whether the subscription is active.</p>
+<p>The other system interaction is the photo picker described above, which happens only when you pick an avatar yourself.</p>
 
 <h2>Purchases</h2>
-<p>The app is free of charge and offers no purchases in this release. The features included in the app may evolve as updates are released; what is available is shown in the app itself and on the store listing.</p>
+<p>The app offers one optional purchase: a yearly auto-renewing membership subscription. Payment is handled entirely by the platform store — Google Play Billing on Android, the App Store on iOS — so the app never receives or stores your card number, billing address, or the amount you paid. The app keeps one local flag recording whether your membership is active, which it uses to unlock the membership features while you are offline; that flag is never sent anywhere.</p>
+<p>The subscription renews automatically each year until you cancel it. You can turn off auto-renewal at any time in your system store's settings, and refunds are handled under the store's own policy.</p>
 
 <h2>Platforms</h2>
 <table>
@@ -61,15 +65,16 @@
 <p class="meta">生效日期：2026 年 12 月 3 日 · 运营方：北京仙缘渡科技有限公司 · 联系：xianyuandu@magicdo.top</p>
 
 <h2>摘要</h2>
-<p>xxGC 是一款离线优先的应用：一整套完全运行在您自己设备上的自研游戏。<strong>您的全部内容都保存在您自己的设备上。</strong>我们不收集、不传输、不共享您的任何个人数据。</p>
+<p>xxGC 是一款离线优先的应用：一整套完全运行在您自己设备上的自研游戏。<strong>您的全部内容都保存在您自己的设备上。</strong>我们不收集、不传输、不共享您的任何个人数据。会员订阅的支付由平台商店处理，应用本身不收集任何支付信息。</p>
 
 <h2>我们不收集的数据</h2>
 <ul>
-  <li>无账号、无注册，无需提供任何身份信息。</li>
+  <li>应用内没有账号、没有注册，无需注册任何东西。若您购买会员，订阅会挂在您已有的商店账号上，这个关联由商店处理。</li>
   <li>无统计、分析或追踪 SDK。</li>
   <li>无广告 SDK。</li>
   <li>不访问您的通讯录、位置、相机、麦克风或设备标识符。</li>
   <li>没有崩溃上报或行为分析服务。</li>
+  <li>不收集支付信息——卡号、账单地址与交易金额都不会进入应用。</li>
 </ul>
 
 <h2>您的数据存储在哪里</h2>
@@ -77,10 +82,13 @@
 <p>如果您在玩家档案里选一张照片作为头像，应用会通过系统照片选择器读取该图片（仅在您主动触发时），在专属存储区里保存一份缩小后的副本，<strong>不会上传</strong>。若不选照片，应用会使用内置头像，此时不产生任何照片访问。</p>
 
 <h2>权限说明</h2>
-<p><strong>本应用不申请任何系统权限。</strong>它没有联网能力，因此无法向任何服务器发送数据。与系统的唯一交互就是上述照片选择器，且只在您亲自选择头像时发生。</p>
+<p><strong>Android 端声明三条权限：<code>INTERNET</code>（联网）、<code>ACCESS_NETWORK_STATE</code>（读取设备当前是否联网）与 <code>com.android.vending.BILLING</code>（计费库自带的 Play 计费权限）。</strong>它们只有一个用途：与 Google Play 计费服务通信，以完成购买并读取订阅状态。除此之外没有任何联网行为，应用也不连接任何第三方服务器。</p>
+<p>iOS 端不申请任何系统权限。它同样会与 App Store 通信，用途也是这两件：完成购买、查询订阅是否有效。</p>
+<p>与系统的另一处交互就是上述照片选择器，且只在您亲自选择头像时发生。</p>
 
 <h2>购买</h2>
-<p>本应用为免费应用，本版本不提供任何付费项目。应用包含的功能会随版本更新而变化；当前可用内容以应用内展示与商店页面为准。</p>
+<p>应用提供一项可选购买：按年自动续订的会员订阅。支付全部由平台商店处理——Android 走 Google Play Billing，iOS 走 App Store——因此应用收不到也存不下您的卡号、账单地址与支付金额。应用只在本机保存一个「是否为会员」的标记，用它在离线状态下解锁会员功能；这个标记不会传到任何地方。</p>
+<p>订阅按年自动续订，直到您取消。您可以随时在系统商店的设置里关掉自动续订，退款按商店自己的政策处理。</p>
 
 <h2>平台标识</h2>
 <table>
